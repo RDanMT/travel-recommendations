@@ -1,34 +1,53 @@
-// app.js
-const searchBtn = document.getElementById("searchBtn");
-const clearBtn = document.getElementById("clearBtn");
-const searchInput = document.getElementById("searchInput");
-const results = document.getElementById("results");
+document.addEventListener('DOMContentLoaded', () => {
+    // Search Functionality
+    const searchInput = document.getElementById('search-input');
+    const searchBtn = document.querySelector('.search-btn');
+    const clearBtn = document.querySelector('.clear-btn');
 
-// Datos simulados (podrían venir de una API)
-const destinos = [
-    { nombre: "París", descripcion: "La ciudad del amor y la cultura." },
-    { nombre: "Tokio", descripcion: "Tecnología y tradición en armonía." },
-    { nombre: "Cancún", descripcion: "Playas paradisíacas y vida nocturna." }
-];
+    const handleSearch = () => {
+        const query = searchInput.value.toLowerCase().trim();
+        if (query) {
+            console.log(`Searching for: ${query}`);
+            alert(`Buscando recomendaciones para: ${query}`);
 
-searchBtn.addEventListener("click", () => {
-    const query = searchInput.value.toLowerCase();
-    results.innerHTML = "";
+            // Basic filtering logic for demonstration
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                const title = card.querySelector('h3').innerText.toLowerCase();
+                if (title.includes(query)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    };
 
-    const filtrados = destinos.filter(d => d.nombre.toLowerCase().includes(query));
+    const handleClear = () => {
+        searchInput.value = '';
+        console.log('Search cleared');
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => card.style.display = 'block');
+    };
 
-    if (filtrados.length > 0) {
-        filtrados.forEach(d => {
-            const card = document.createElement("div");
-            card.innerHTML = `<h3>${d.nombre}</h3><p>${d.descripcion}</p>`;
-            results.appendChild(card);
+    if (searchBtn) searchBtn.addEventListener('click', handleSearch);
+    if (clearBtn) clearBtn.addEventListener('click', handleClear);
+
+    // Form Validation (Contact Page)
+    const contactForm = document.querySelector('#contact-form');
+    if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.querySelector('#name').value;
+            const email = document.querySelector('#email').value;
+            const message = document.querySelector('#message').value;
+
+            if (name && email && message) {
+                alert(`¡Gracias, ${name}! Hemos recibido tu mensaje.`);
+                contactForm.reset();
+            } else {
+                alert('Por favor, completa todos los campos.');
+            }
         });
-    } else {
-        results.innerHTML = "<p>No se encontraron resultados.</p>";
     }
-});
-
-clearBtn.addEventListener("click", () => {
-    searchInput.value = "";
-    results.innerHTML = "";
 });

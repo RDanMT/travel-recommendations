@@ -1,0 +1,22 @@
+{
+  "name": "travel-recommendations",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "echo \"Building static site... Done.\"",
+    "dev": "npx -y http-server ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RDanMT/travel-recommendations.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/RDanMT/travel-recommendations/issues"
+  },
+  "homepage": "https://github.com/RDanMT/travel-recommendations#readme"
+}
